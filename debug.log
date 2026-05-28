@@ -1,0 +1,95 @@
+
+[2026-05-29 00:46:31.869195] transcribe_audio called: mime_type=audio/wav, size=32044 bytes
+[2026-05-29 00:46:34.696818] Exception during transcription: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Traceback (most recent call last):
+  File "E:\Agent\assistant.py", line 69, in transcribe_audio
+    response = client.models.generate_content(
+  File "E:\Agent\venv\lib\site-packages\google\genai\models.py", line 6495, in generate_content
+    response = self._generate_content(
+  File "E:\Agent\venv\lib\site-packages\google\genai\models.py", line 4931, in _generate_content
+    response = self._api_client.request(
+  File "E:\Agent\venv\lib\site-packages\google\genai\_api_client.py", line 1611, in request
+    response = self._request(http_request, http_options, stream=False)
+  File "E:\Agent\venv\lib\site-packages\google\genai\_api_client.py", line 1404, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+  File "E:\Agent\venv\lib\site-packages\tenacity\__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+  File "E:\Agent\venv\lib\site-packages\tenacity\__init__.py", line 371, in iter
+    result = action(retry_state)
+  File "E:\Agent\venv\lib\site-packages\tenacity\__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+  File "E:\Agent\venv\lib\site-packages\tenacity\__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+  File "C:\Users\ratna\AppData\Local\Programs\Python\Python310\lib\concurrent\futures\_base.py", line 451, in result
+    return self.__get_result()
+  File "C:\Users\ratna\AppData\Local\Programs\Python\Python310\lib\concurrent\futures\_base.py", line 403, in __get_result
+    raise self._exception
+  File "E:\Agent\venv\lib\site-packages\tenacity\__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+  File "E:\Agent\venv\lib\site-packages\google\genai\_api_client.py", line 1381, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "E:\Agent\venv\lib\site-packages\google\genai\errors.py", line 155, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "E:\Agent\venv\lib\site-packages\google\genai\errors.py", line 186, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+
+[2026-05-29 00:47:33.390471] generate_response called. message count=2
+  msg 0 [assistant]: 'नमस्ते। कुंभ सहायक में आपका स्वागत है। मैं आपकी कैसे सहायता कर सकता हूँ?'
+  msg 1 [user]: 'रामघाट कहाँ है?'
+[2026-05-29 00:47:36.786534] generate_response successful: 'रामघाट नासिक के पंचवटी क्षेत्र में गोदावरी नदी के तट पर स्थित है। 
+
+क्या आप अपनी वर्तमान लोकेशन से वहाँ जाने का रास्ता जानना चाहते हैं?'
+[2026-05-29 00:47:45.408917] text_to_speech called: lang=hi, text='रामघाट नासिक में गोदावरी नदी के किनारे स्थित है।...'
+[2026-05-29 00:47:45.826063] text_to_speech successful: size=33600 bytes
+[2026-05-29 00:52:02.002865] text_to_speech called: lang=mr, text='नमस्ते। कुंभ सहायक में आपका स्वागत है। मैं आपकी कैसे सहायता कर सकता हूँ?...'
+[2026-05-29 00:52:02.446667] text_to_speech successful: size=65280 bytes
+
+[2026-05-29 00:52:27.492943] transcribe_audio called: mime_type=audio/wav, size=362924 bytes
+[2026-05-29 00:52:32.213295] Transcription successful. Result: 'मेरा नाम रत्ना है। मुझे पता नहीं है कि रामकुंड कहाँ है। क्या आप बता सकते हैं कि रामकुंड कहाँ है?'
+[2026-05-29 00:52:32.219921] generate_response called. message count=2
+  msg 0 [assistant]: 'नमस्ते। कुंभ सहायक में आपका स्वागत है। मैं आपकी कैसे सहायता कर सकता हूँ?'
+  msg 1 [user]: 'मेरा नाम रत्ना है। मुझे पता नहीं है कि रामकुंड कहाँ है। क्या आप बता सकते हैं कि रामकुंड कहाँ है?'
+[2026-05-29 00:52:34.924475] generate_response successful: 'नमस्ते रत्ना जी। रामकुंड नासिक के पंचवटी क्षेत्र में गोदावरी नदी के तट पर स्थित है। 
+
+क्या आप मुझे अपनी अभी की लोकेशन बता सकती हैं, ताकि मैं आपको वहाँ पहुँचने का सही रास्ता बता सकूँ?'
+[2026-05-29 00:52:34.929386] text_to_speech called: lang=hi, text='नमस्ते रत्ना जी। रामकुंड नासिक के पंचवटी क्षेत्र में गोदावरी नदी के तट पर स्थित है। 
+
+क्या आप मुझे अ...'
+[2026-05-29 00:52:36.331954] text_to_speech successful: size=126912 bytes
+[2026-05-29 00:53:06.917502] text_to_speech called: lang=mr, text='नमस्कार. कुंभ सहायकमध्ये आपले स्वागत आहे. मी आपली कशी मदत करू शकतो?...'
+[2026-05-29 00:53:07.546903] text_to_speech successful: size=56832 bytes
+
+[2026-05-29 00:53:38.343236] transcribe_audio called: mime_type=audio/wav, size=466604 bytes
+[2026-05-29 00:53:43.383936] Transcription successful. Result: 'माझं नाव रत्ना आहे मी नाशिकला आली आहे मला रामकुंडाला जायचे आहे पण मला रामकुंड कसे जायचे हे माहित नाही'
+[2026-05-29 00:53:43.390302] generate_response called. message count=2
+  msg 0 [assistant]: 'नमस्कार. कुंभ सहायकमध्ये आपले स्वागत आहे. मी आपली कशी मदत करू शकतो?'
+  msg 1 [user]: 'माझं नाव रत्ना आहे मी नाशिकला आली आहे मला रामकुंडाला जायचे आहे पण मला रामकुंड कसे जायचे हे माहित नाही'
+[2026-05-29 00:53:46.444433] generate_response successful: 'रत्नाजी, काळजी करू नका. मी तुम्हाला रामकुंडाचा मार्ग नक्की सांगतो. 
+
+तुम्ही सध्या नाशिकमध्ये नक्की कोणत्या ठिकाणी आहात, हे सांगू शकाल का?'
+[2026-05-29 00:53:46.445520] text_to_speech called: lang=mr, text='रत्नाजी, काळजी करू नका. मी तुम्हाला रामकुंडाचा मार्ग नक्की सांगतो. 
+
+तुम्ही सध्या नाशिकमध्ये नक्की क...'
+[2026-05-29 00:53:48.823808] text_to_speech successful: size=96576 bytes
+
+[2026-05-29 00:54:23.184138] transcribe_audio called: mime_type=audio/wav, size=389804 bytes
+[2026-05-29 00:54:54.138470] Transcription successful. Result: 'मी नाशिक मध्ये सध्या शालीमार या ठिकाणी आहे मला शालीमार पासून ते रामकुंड चा रस्ता द्या'
+[2026-05-29 00:54:54.150734] generate_response called. message count=4
+  msg 0 [assistant]: 'नमस्कार. कुंभ सहायकमध्ये आपले स्वागत आहे. मी आपली कशी मदत करू शकतो?'
+  msg 1 [user]: 'माझं नाव रत्ना आहे मी नाशिकला आली आहे मला रामकुंडाला जायचे आहे पण मला रामकुंड कसे जायचे हे माहित नाही'
+  msg 2 [assistant]: 'रत्नाजी, काळजी करू नका. मी तुम्हाला रामकुंडाचा मार्ग नक्की सांगतो. 
+
+तुम्ही सध्या नाशिकमध्ये नक्की कोणत्या ठिकाणी आहात, हे सांगू शकाल का?'
+  msg 3 [user]: 'मी नाशिक मध्ये सध्या शालीमार या ठिकाणी आहे मला शालीमार पासून ते रामकुंड चा रस्ता द्या'
+[2026-05-29 00:54:57.836406] generate_response successful: 'रत्नाजी, शालीमारवरून रामकुंड साधारण २ किलोमीटर अंतरावर आहे. तुम्ही तिथून थेट ऑटो-रिक्षा घेऊ शकता, जी तुम्हाला रामकुंडाजवळ सोडेल. 
+
+तुम्ही रिक्षाने जाणार आहात की स्वतःच्या वाहनाने?'
+[2026-05-29 00:54:57.845173] text_to_speech called: lang=mr, text='रत्नाजी, शालीमारवरून रामकुंड साधारण २ किलोमीटर अंतरावर आहे. तुम्ही तिथून थेट ऑटो-रिक्षा घेऊ शकता, जी...'
+[2026-05-29 00:55:00.052217] text_to_speech successful: size=132480 bytes
+[2026-05-29 01:09:02.168082] text_to_speech called: lang=en, text='Namaste. Welcome to Kumbh Sahayak. How may I help you today?...'
+[2026-05-29 01:09:02.555429] text_to_speech successful: size=41088 bytes
+[2026-05-29 01:09:54.346900] generate_response called. message count=2
+  msg 0 [assistant]: 'नमस्ते। कुंभ सहायक में आपका स्वागत है। मैं आपकी कैसे सहायता कर सकता हूँ?'
+  msg 1 [user]: 'रामघाट कहाँ है?'
+[2026-05-29 01:09:57.012918] generate_response successful: 'रामघाट पंचवटी क्षेत्र में गोदावरी नदी के तट पर स्थित है। क्या आप अभी किस स्थान पर हैं, ताकि मैं आपको वहाँ पहुँचने का सही रास्ता बता सकूँ?'
